@@ -92,7 +92,7 @@ footer{margin-top:80px;border-top:1px solid rgba(255,255,255,.12);padding:32px 0
 footer a:hover{color:#fff}
 @media(max-width:900px){.wrap{padding:0 22px}.hero-body{grid-template-columns:1fr;padding-top:44px}.top nav{display:none}.logos img{height:26px}.filters{position:static}section.cat{grid-template-columns:1fr;gap:20px;padding:44px 0}.cat-head{position:static}.grid{grid-template-columns:1fr}.stats b{font-size:36px}.stats div{padding-left:16px}}
 @media(max-width:1100px){.stack{display:none}.hero-body{grid-template-columns:1fr}header.hero{min-height:0}}
-.catsel{display:flex;align-items:center;gap:18px}
+.catsel{display:flex;align-items:center;gap:18px;margin-left:auto}
 #f-cat{display:none}
 .catsel select{width:340px}
 @media(max-width:1100px) and (min-width:701px){.catsel select{width:280px}.fbar{gap:16px 28px}.count{display:none}}
@@ -109,7 +109,7 @@ footer a:hover{color:#fff}
  #f-brand{justify-content:center;gap:6px 28px}
  #f-brand b{display:none}
  #f-cat{display:none}
- .catsel{display:block}
+ .catsel{display:block;margin-left:0}
  .catsel span{display:block;margin-bottom:10px;letter-spacing:.14em}
  .catsel select{width:100%;padding-top:15px;padding-bottom:15px}
  .stats{margin-bottom:0}
@@ -145,7 +145,7 @@ footer a:hover{color:#fff}
   <div class="group" id="f-brand"><b>BRAND</b></div>
   <div class="group" id="f-cat"><b>ARGOMENTO</b></div>
   <label class="catsel"><span>ARGOMENTO</span><select id="f-cat-sel" aria-label="Argomento"></select></label>
-  <div class="count" id="count"></div>
+  
 </div></div>
 
 <main class="wrap" id="list"></main>
@@ -229,7 +229,7 @@ function render(){
     html+=`<section class="cat"><div class="cat-head"><span class="n">${docs.length} ${docs.length===1?'documento':'documenti'}</span><h2>${a.nome}</h2><p class="intro">${a.intro}</p></div><div class="grid">${docs.map(card).join('')}</div></section>`;
   });
   document.getElementById('list').innerHTML=html||'<p class="empty">Nessun documento per questa selezione.</p>';
-  document.getElementById('count').textContent=n+(n===1?' documento':' documenti');
+  
   syncUrl();
 }
 const docs=DATA.documenti, pick=['company-profile-crazybit','brochure-hi-led-crazybit','allestimenti-fenora'];
