@@ -2,7 +2,25 @@
   "hosting": {
     "site": "fenora-download-center",
     "public": ".",
-    "ignore": ["firebase.json", ".firebaserc", "LEGGIMI.md", "README.md", "**/.*", "**/node_modules/**"],
-    "headers": [{"source": "**/*.pdf", "headers": [{"key": "Cache-Control", "value": "public, max-age=3600"}]}]
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "LEGGIMI.md",
+      "README.md",
+      "**/.*",
+      "**/node_modules/**",
+      "tools/**"
+    ],
+    "headers": [
+      {
+        "source": "**/*.pdf",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      }
+    ]
   }
 }

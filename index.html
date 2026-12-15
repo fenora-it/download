@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download Center · CrazyBit e Fenora</title>
 <meta name="description" content="Cataloghi, brochure e documenti di CrazyBit e Fenora da sfogliare e scaricare.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Download Center CrazyBit e Fenora">
+<meta property="og:title" content="Download Center · CrazyBit e Fenora">
+<meta property="og:description" content="Cataloghi, brochure e documenti di CrazyBit e Fenora da sfogliare e scaricare.">
+<meta property="og:image" content="https://download.fenora.it/og/download-center.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://download.fenora.it/og/download-center.jpg">
+<link rel="icon" type="image/png" href="favicon-crazybit.png" id="fav">
+<link rel="apple-touch-icon" href="apple-touch-icon-crazybit.png" id="fav2">
+<script>if(location.hostname.includes('fenora')){document.getElementById('fav').href='favicon-fenora.png';document.getElementById('fav2').href='apple-touch-icon-fenora.png'}</script>
 <style>
 @font-face{font-family:"Neue Machina";src:url(assets/NeueMachina-Ultrabold.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Urbanist";src:url(assets/Urbanist-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
@@ -75,23 +86,33 @@ section.cat .intro{color:var(--grigio);font-size:17px;margin-bottom:28px}
 .actions a{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
 .actions a:first-child::before{content:"";width:0;height:0;border-left:8px solid var(--verde);border-top:5px solid transparent;border-bottom:5px solid transparent}
 .actions a:hover{color:var(--verde)}
+.share{margin-left:auto;background:none;border:0;color:var(--grigio);font:600 15px Urbanist,sans-serif;cursor:pointer;padding:0}.share:hover{color:var(--verde)}
 .empty{padding:60px 0;color:var(--grigio);font-size:18px}
 footer{margin-top:80px;border-top:1px solid rgba(255,255,255,.12);padding:32px 0 48px;color:var(--grigio);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer a:hover{color:#fff}
 @media(max-width:900px){.wrap{padding:0 22px}.hero-body{grid-template-columns:1fr;padding-top:44px}.top nav{display:none}.logos img{height:26px}.filters{position:static}section.cat{grid-template-columns:1fr;gap:20px;padding:44px 0}.cat-head{position:static}.grid{grid-template-columns:1fr}.stats b{font-size:36px}.stats div{padding-left:16px}}
 @media(max-width:1100px){.stack{display:none}.hero-body{grid-template-columns:1fr}header.hero{min-height:0}}
-.catsel{display:none}
+.catsel{display:flex;align-items:center;gap:18px}
+#f-cat{display:none}
+.catsel select{width:340px}
+@media(max-width:1100px) and (min-width:701px){.catsel select{width:280px}.fbar{gap:16px 28px}.count{display:none}}
 .catsel select{width:100%;appearance:none;-webkit-appearance:none;background:#1C0F33 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2338F691' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 18px center;color:#fff;font:600 17px Urbanist,sans-serif;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:15px 48px 15px 18px}
 .catsel select:focus{outline:2px solid var(--verde);outline-offset:2px}
-.catsel span{display:block;font-size:12px;letter-spacing:.14em;color:var(--grigio);font-weight:600;margin-bottom:8px;text-transform:none}
-@media(max-width:900px){
- .stats{margin-top:40px}
+.catsel span{font-size:12px;letter-spacing:.14em;color:var(--grigio);font-weight:600}
+.catsel select{padding-top:12px;padding-bottom:12px}
+.fbar{align-items:center;padding-top:30px;padding-bottom:26px}
+.stats{margin-bottom:24px}
+@media(max-width:900px){.stats{margin-top:40px}}
+@media(max-width:700px){
  .filters{padding-top:8px}
  .fbar{flex-direction:column;align-items:stretch;gap:18px;padding-top:28px;padding-bottom:24px}
  #f-brand{justify-content:center;gap:6px 28px}
  #f-brand b{display:none}
  #f-cat{display:none}
  .catsel{display:block}
+ .catsel span{display:block;margin-bottom:10px;letter-spacing:.14em}
+ .catsel select{width:100%;padding-top:15px;padding-bottom:15px}
+ .stats{margin-bottom:0}
  .count{text-align:center}
 }
 </style>
@@ -123,7 +144,7 @@ footer a:hover{color:#fff}
 <div class="filters" id="filters"><div class="wrap fbar">
   <div class="group" id="f-brand"><b>BRAND</b></div>
   <div class="group" id="f-cat"><b>ARGOMENTO</b></div>
-  <label class="catsel"><span>Argomento</span><select id="f-cat-sel" aria-label="Argomento"></select></label>
+  <label class="catsel"><span>ARGOMENTO</span><select id="f-cat-sel" aria-label="Argomento"></select></label>
   <div class="count" id="count"></div>
 </div></div>
 
@@ -188,7 +209,7 @@ function card(d){
       <h3>${d.titolo}</h3>
       <p>${d.descrizione}</p>
       <span class="facts">${d.formato} · ${d.pagine} ${d.pagine===1?'pagina':'pagine'} · ${fmtData(d.aggiornato)}</span>
-      <div class="actions"><a href="${pdf}" target="_blank" rel="noopener">Sfoglia</a><a href="${pdf}" download>Scarica PDF</a></div>
+      <div class="actions"><a href="${pdf}" target="_blank" rel="noopener">Sfoglia</a><a href="${pdf}" download>Scarica PDF</a><button class="share" data-id="${d.id}" data-t="${d.titolo}">Condividi</button></div>
     </div></article>`;
 }
 function render(){
@@ -216,6 +237,10 @@ document.getElementById('stack').innerHTML=pick.map((id,i)=>{const d=docs.find(x
 const pag=docs.reduce((t,d)=>t+d.pagine,0);
 document.getElementById('stats').innerHTML=`<div><b>${docs.length}</b><span>documenti disponibili</span></div><div><b>${DATA.argomenti.length}</b><span>argomenti</span></div><div><b>${pag}</b><span>pagine da sfogliare</span></div>`;
 render();
+document.addEventListener('click',async e=>{const b=e.target.closest('.share');if(!b)return;
+ const url=location.origin+'/c/'+b.dataset.id+'/';
+ if(navigator.share){try{await navigator.share({title:b.dataset.t,url});}catch(_){} }
+ else{try{await navigator.clipboard.writeText(url);b.textContent='Link copiato';setTimeout(()=>b.textContent='Condividi',1800);}catch(_){prompt('Copia il link',url);}}});
 </script>
 </body>
 </html>
