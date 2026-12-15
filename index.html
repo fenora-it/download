@@ -15,7 +15,7 @@
 <meta name="twitter:image" content="https://download.fenora.it/og/download-center.jpg?v=2">
 <link rel="icon" type="image/png" href="favicon-crazybit.png" id="fav">
 <link rel="apple-touch-icon" href="apple-touch-icon-crazybit.png" id="fav2">
-<script>if(location.hostname.includes('fenora')){document.getElementById('fav').href='favicon-fenora.png';document.getElementById('fav2').href='apple-touch-icon-fenora.png'}</script>
+<script>if(location.hostname.includes('fenora')){document.addEventListener('DOMContentLoaded',()=>{document.getElementById('contatti').href='https://fenora.it/contatti/'});document.getElementById('fav').href='favicon-fenora.png';document.getElementById('fav2').href='apple-touch-icon-fenora.png'}</script>
 <style>
 @font-face{font-family:"Neue Machina";src:url(assets/NeueMachina-Ultrabold.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Urbanist";src:url(assets/Urbanist-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
@@ -90,7 +90,7 @@ section.cat .intro{color:var(--grigio);font-size:17px;margin-bottom:28px}
 .empty{padding:60px 0;color:var(--grigio);font-size:18px}
 footer{margin-top:80px;border-top:1px solid rgba(255,255,255,.12);padding:32px 0 48px;color:var(--grigio);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer a:hover{color:#fff}
-@media(max-width:900px){.wrap{padding:0 22px}.hero-body{grid-template-columns:1fr;padding-top:44px}.top nav{display:none}.logos img{height:26px}.filters{position:static}section.cat{grid-template-columns:1fr;gap:20px;padding:44px 0}.cat-head{position:static}.grid{grid-template-columns:1fr}.stats b{font-size:36px}.stats div{padding-left:16px}}
+@media(max-width:900px){.wrap{padding:0 22px}.hero-body{grid-template-columns:1fr;padding-top:44px}.logos img{height:26px}.filters{position:static}section.cat{grid-template-columns:1fr;gap:20px;padding:44px 0}.cat-head{position:static}.grid{grid-template-columns:1fr}.stats b{font-size:36px}.stats div{padding-left:16px}}
 @media(max-width:1100px){.stack{display:none}.hero-body{grid-template-columns:1fr}header.hero{min-height:0}}
 .catsel{display:flex;align-items:center;gap:18px;margin-left:auto}
 #f-cat{display:none}
@@ -115,6 +115,7 @@ footer a:hover{color:#fff}
  .stats{margin-bottom:0}
  .count{text-align:center}
 }
+@media(max-width:700px){.logos{gap:16px}.logos img{height:22px}.logos .sep{height:20px}.top nav a{font-size:14px}}
 </style>
 </head>
 <body>
@@ -126,12 +127,11 @@ footer a:hover{color:#fff}
         <span class="sep"></span>
         <a href="https://fenora.it" target="_blank" rel="noopener"><img src="assets/logo-fenora.svg" alt="Fenora"></a>
       </div>
-      <nav><a href="https://crazybit.net" target="_blank" rel="noopener">crazybit.net</a><a href="https://fenora.it" target="_blank" rel="noopener">fenora.it</a><a href="mailto:info@crazybit.net">Contatti</a></nav>
+      <nav><a id="contatti" href="https://crazybit.net/contatti" target="_blank" rel="noopener">Contatti</a></nav>
     </div>
     <div class="hero-body">
       <div>
-        <div class="kicker">CATALOGHI · BROCHURE · DOCUMENTI</div>
-        <h1>Download<span>Center</span></h1>
+                <h1>Download<span>Center</span></h1>
         <p class="lead">Tutti i cataloghi e le brochure di CrazyBit e Fenora, sempre nell'ultima versione: da sfogliare online o scaricare in PDF.</p>
         <a class="cta" href="#filters">Sfoglia i documenti</a>
       </div>
