@@ -15,7 +15,7 @@
 <meta name="twitter:image" content="https://download.fenora.it/og/download-center.jpg?v=2">
 <link rel="icon" type="image/png" href="favicon-crazybit.png" id="fav">
 <link rel="apple-touch-icon" href="apple-touch-icon-crazybit.png" id="fav2">
-<script>if(location.hostname.includes('fenora')){document.addEventListener('DOMContentLoaded',()=>{document.getElementById('contatti').href='https://fenora.it/contatti/'});document.getElementById('fav').href='favicon-fenora.png';document.getElementById('fav2').href='apple-touch-icon-fenora.png'}</script>
+<script>if(location.hostname.includes('fenora')){document.addEventListener('DOMContentLoaded',()=>{document.getElementById('contatti').href='https://fenora.it/contatti/';const m=document.getElementById('f-mail');m.href='mailto:info@fenora.it';m.textContent='info@fenora.it';document.getElementById('f-brand-name').textContent='Fenora · ';});document.getElementById('fav').href='favicon-fenora.png';document.getElementById('fav2').href='apple-touch-icon-fenora.png'}</script>
 <style>
 @font-face{font-family:"Neue Machina";src:url(assets/NeueMachina-Ultrabold.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Urbanist";src:url(assets/Urbanist-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
@@ -154,8 +154,8 @@ footer.wrap{width:calc(100% - 80px);max-width:1200px;padding-left:0;padding-righ
 <main class="wrap" id="list"></main>
 
 <footer class="wrap">
-  <span>CrazyBit S.r.l. · P. IVA 05133520485 · Via Pietro Nenni 12, 50019 Sesto Fiorentino (FI)</span>
-  <span><a href="mailto:info@crazybit.net">info@crazybit.net</a> · <a href="https://crazybit.net" target="_blank" rel="noopener">crazybit.net</a> · <a href="https://fenora.it" target="_blank" rel="noopener">fenora.it</a></span>
+  <span><span id="f-brand-name"></span>CrazyBit S.r.l. · P. IVA 05133520485 · Via Pietro Nenni 12, 50019 Sesto Fiorentino (FI)</span>
+  <span><a id="f-mail" href="mailto:info@crazybit.net">info@crazybit.net</a> · <a href="https://crazybit.net" target="_blank" rel="noopener">crazybit.net</a> · <a href="https://fenora.it" target="_blank" rel="noopener">fenora.it</a></span>
 </footer>
 
 <!--
