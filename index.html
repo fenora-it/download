@@ -80,6 +80,20 @@ footer{margin-top:80px;border-top:1px solid rgba(255,255,255,.12);padding:32px 0
 footer a:hover{color:#fff}
 @media(max-width:900px){.wrap{padding:0 22px}.hero-body{grid-template-columns:1fr;padding-top:44px}.top nav{display:none}.logos img{height:26px}.filters{position:static}section.cat{grid-template-columns:1fr;gap:20px;padding:44px 0}.cat-head{position:static}.grid{grid-template-columns:1fr}.stats b{font-size:36px}.stats div{padding-left:16px}}
 @media(max-width:1100px){.stack{display:none}.hero-body{grid-template-columns:1fr}header.hero{min-height:0}}
+.catsel{display:none}
+.catsel select{width:100%;appearance:none;-webkit-appearance:none;background:#1C0F33 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2338F691' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 18px center;color:#fff;font:600 17px Urbanist,sans-serif;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:15px 48px 15px 18px}
+.catsel select:focus{outline:2px solid var(--verde);outline-offset:2px}
+.catsel span{display:block;font-size:12px;letter-spacing:.14em;color:var(--grigio);font-weight:600;margin-bottom:8px;text-transform:none}
+@media(max-width:900px){
+ .stats{margin-top:40px}
+ .filters{padding-top:8px}
+ .fbar{flex-direction:column;align-items:stretch;gap:18px;padding-top:28px;padding-bottom:24px}
+ #f-brand{justify-content:center;gap:6px 28px}
+ #f-brand b{display:none}
+ #f-cat{display:none}
+ .catsel{display:block}
+ .count{text-align:center}
+}
 </style>
 </head>
 <body>
@@ -109,6 +123,7 @@ footer a:hover{color:#fff}
 <div class="filters" id="filters"><div class="wrap fbar">
   <div class="group" id="f-brand"><b>BRAND</b></div>
   <div class="group" id="f-cat"><b>ARGOMENTO</b></div>
+  <label class="catsel"><span>Argomento</span><select id="f-cat-sel" aria-label="Argomento"></select></label>
   <div class="count" id="count"></div>
 </div></div>
 
@@ -183,6 +198,9 @@ function render(){
   const cats=DATA.argomenti.filter(a=>docsB.some(d=>d.argomento===a.id));
   if(cat!=='tutti'&&!cats.some(a=>a.id===cat))cat='tutti';
   buttons(document.getElementById('f-cat'),[['tutti','Tutti'],...cats.map(a=>[a.id,a.nome])],cat,v=>cat=v);
+  const sel=document.getElementById('f-cat-sel');
+  sel.innerHTML=`<option value="tutti">Tutti gli argomenti (${docsB.length})</option>`+cats.map(a=>`<option value="${a.id}">${a.nome} (${docsB.filter(d=>d.argomento===a.id).length})</option>`).join('');
+  sel.value=cat; sel.onchange=()=>{cat=sel.value;render();};
   const shown=cats.filter(a=>cat==='tutti'||a.id===cat);
   let n=0, html='';
   shown.forEach(a=>{
