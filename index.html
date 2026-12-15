@@ -82,11 +82,11 @@ section.cat .intro{color:var(--grigio);font-size:17px;margin-bottom:28px}
 .item h3{font-family:"Neue Machina",Urbanist,sans-serif;font-weight:800;font-size:22px;line-height:1.1}
 .item p{color:var(--grigio);font-size:15px;line-height:1.45}
 .facts{color:var(--grigio);font-size:13px;margin-top:auto;padding-top:10px}
-.actions{display:flex;gap:22px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);margin-top:6px}
+.actions{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);margin-top:6px}
 .actions a{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
-.actions a:first-child::before{content:"";width:0;height:0;border-left:8px solid var(--verde);border-top:5px solid transparent;border-bottom:5px solid transparent}
+
 .actions a:hover{color:var(--verde)}
-.share{margin-left:auto;background:none;border:0;color:var(--grigio);font:600 15px Urbanist,sans-serif;cursor:pointer;padding:0}.share:hover{color:var(--verde)}
+.actions .mid{justify-self:center}.share{justify-self:end;display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--verde);font:700 15px Urbanist,sans-serif;cursor:pointer;padding:0}.share:hover{color:#fff}
 .empty{padding:60px 0;color:var(--grigio);font-size:18px}
 footer{margin-top:80px;border-top:1px solid rgba(255,255,255,.12);padding:32px 0 48px;color:var(--grigio);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer a:hover{color:#fff}
@@ -200,6 +200,10 @@ function syncUrl(){
   if(cat!=='tutti')p.set('argomento',cat);
   history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:''));
 }
+const IC={
+ play:'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="#38F691"/></svg>',
+ down:'<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#38F691" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>',
+ share:'<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>'};
 function card(d){
   const pdf='pdf/'+d.id+'.pdf';
   return `<article class="item">
@@ -209,7 +213,7 @@ function card(d){
       <h3>${d.titolo}</h3>
       <p>${d.descrizione}</p>
       <span class="facts">${d.formato} · ${d.pagine} ${d.pagine===1?'pagina':'pagine'} · ${fmtData(d.aggiornato)}</span>
-      <div class="actions"><a href="${pdf}" target="_blank" rel="noopener">Sfoglia</a><a href="${pdf}" download>Scarica PDF</a><button class="share" data-id="${d.id}" data-t="${d.titolo}">Condividi</button></div>
+      <div class="actions"><a href="${pdf}" target="_blank" rel="noopener">${IC.play}Sfoglia</a><a class="mid" href="${pdf}" download>${IC.down}Scarica PDF</a><button class="share" data-id="${d.id}" data-t="${d.titolo}">${IC.share}<span>Condividi</span></button></div>
     </div></article>`;
 }
 function render(){
@@ -240,7 +244,7 @@ render();
 document.addEventListener('click',async e=>{const b=e.target.closest('.share');if(!b)return;
  const url=location.origin+'/c/'+b.dataset.id+'/';
  if(navigator.share){try{await navigator.share({title:b.dataset.t,url});}catch(_){} }
- else{try{await navigator.clipboard.writeText(url);b.textContent='Link copiato';setTimeout(()=>b.textContent='Condividi',1800);}catch(_){prompt('Copia il link',url);}}});
+ else{try{await navigator.clipboard.writeText(url);const t=b.querySelector('span');t.textContent='Link copiato';setTimeout(()=>t.textContent='Condividi',1800);}catch(_){prompt('Copia il link',url);}}});
 </script>
 </body>
 </html>
