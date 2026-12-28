@@ -21,7 +21,7 @@ Sito con tutti i cataloghi, le brochure e i documenti commerciali conclusi di Cr
 ## Aggiungere o aggiornare un documento
 1. Copiare il PDF web in `pdf/<id>.pdf` (se esiste già, sostituirlo: il link resta lo stesso).
 2. Creare la copertina `cover/<id>.jpg` dalla pagina 1 (larghezza circa 900 px).
-3. Aggiungere o aggiornare la riga del documento nel blocco "catalogo" di `index.html` (titolo, brand, argomento, descrizione, pagine reali, formato, mese).
+3. Aggiungere o aggiornare la riga del documento nel blocco "catalogo" di `index.html` (titolo, brand, argomento, descrizione, pagine reali, formato). Mai la data o il mese: il team non li vuole nel sito.
 4. Se serve un argomento nuovo, aggiungerlo all'elenco "argomenti".
 5. Dare al documento un indirizzo breve con il campo "link" (es. "segreterie" = download.fenora.it/segreterie).
 6. Eseguire `python3 tools/build.py`: crea la pagina del documento in `c/<id>/`, l'immagine di anteprima in `og/` e attiva l'indirizzo breve in `firebase.json`.
