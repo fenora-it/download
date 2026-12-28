@@ -89,6 +89,7 @@ section.cat .intro{color:var(--grigio);font-size:17px;margin-bottom:28px}
 
 .actions a:hover{color:var(--verde)}
 .share{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font:700 15px Urbanist,sans-serif;cursor:pointer;padding:0;white-space:nowrap}.share:hover{color:var(--verde)}
+.item h3 a:hover{color:var(--verde)}.kshare{margin:18px 0 0 2px}
 .empty{padding:60px 0;color:var(--grigio);font-size:18px}
 footer{margin-top:80px;border-top:1px solid rgba(255,255,255,.12);padding:32px 0 48px;color:var(--grigio);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer a:hover{color:#fff}
@@ -146,6 +147,7 @@ footer.wrap{width:calc(100% - 80px);max-width:1200px;padding-left:0;padding-righ
         <h2>Loghi e brand guideline</h2>
         <p id="kit-txt">Tutte le versioni del logo CrazyBit<br>e la guida per usarlo bene.</p>
         <a class="cta" id="kit-zip" href="kit/loghi-crazybit.zip" download>Scarica lo zip</a>
+        <button class="share kshare" id="kit-share" data-link="loghi-crazybit" data-b="CrazyBit" data-t="Loghi e brand guideline CrazyBit"><span>Condividi</span></button>
       </aside>
     </div>
     <div class="stats" id="stats"></div>
@@ -170,6 +172,8 @@ footer.wrap{width:calc(100% - 80px);max-width:1200px;padding-left:0;padding-righ
   ELENCO DEI DOCUMENTI
   Per aggiungere un documento: copiare il PDF in pdf/, la copertina in cover/ (stesso nome, .jpg)
   e aggiungere una riga qui sotto. "argomento" deve essere uno di quelli dell'elenco ARGOMENTI.
+  "link" è l'indirizzo breve (es. "segreterie" = download.fenora.it/segreterie): solo minuscole e trattini, mai uguale a un altro.
+  Poi eseguire python3 tools/build.py, che crea la pagina del documento e attiva l'indirizzo breve.
 -->
 <script id="catalogo" type="application/json">
 {
@@ -181,15 +185,19 @@ footer.wrap{width:calc(100% - 80px);max-width:1200px;padding-left:0;padding-righ
     {"id": "engagement", "nome": "Engagement e gamification", "intro": "Giochi, sfide e coinvolgimento del pubblico per congressi ed eventi."}
   ],
   "documenti": [
-    {"id": "company-profile-crazybit", "titolo": "Company profile", "brand": "CrazyBit", "argomento": "azienda", "descrizione": "Chi è CrazyBit: servizi, tecnologie, numeri e clienti.", "pagine": 20, "formato": "A4 orizzontale", "aggiornato": "2026-12"},
-    {"id": "company-profile-fenora", "titolo": "Company profile", "brand": "Fenora", "argomento": "azienda", "descrizione": "Chi è Fenora: studio, servizi, produzione, progetti e clienti.", "pagine": 26, "formato": "A4 orizzontale", "aggiornato": "2026-12"},
-    {"id": "scheda-anagrafica-crazybit", "titolo": "Scheda anagrafica", "brand": "CrazyBit", "argomento": "azienda", "descrizione": "Dati societari e fiscali di CrazyBit per l'anagrafica fornitore.", "pagine": 1, "formato": "A4 verticale", "aggiornato": "2026-12"},
-    {"id": "brochure-hi-led-crazybit", "titolo": "Hi-LED", "brand": "CrazyBit", "argomento": "led", "descrizione": "Pareti video Hi-LED: gamma, caratteristiche tecniche e servizi CrazyBit.", "pagine": 20, "formato": "A4 verticale", "aggiornato": "2026-12"},
-    {"id": "immersive-by-crazybit", "titolo": "Immersive by CrazyBit", "brand": "CrazyBit", "argomento": "immersive", "descrizione": "Esperienze immersive e interattive per eventi, fiere e congressi.", "pagine": 24, "formato": "A4 orizzontale", "aggiornato": "2026-12"},
-    {"id": "allestimenti-fenora", "titolo": "Allestimenti", "brand": "Fenora", "argomento": "allestimenti", "descrizione": "Stand, fiere ed eventi progettati e realizzati dalla rete Fenora.", "pagine": 16, "formato": "A4 orizzontale", "aggiornato": "2026-12"},
-    {"id": "sistema-modulare-fenora", "titolo": "Sistema modulare", "brand": "Fenora", "argomento": "allestimenti", "descrizione": "Stand modulari e video wall Hi-LED con il sistema Aluvision, dal progetto al montaggio.", "pagine": 16, "formato": "A4 orizzontale", "aggiornato": "2026-12"},
-    {"id": "segreterie-fenora", "titolo": "Segreterie", "brand": "Fenora", "argomento": "allestimenti", "descrizione": "Desk di accoglienza, registrazione e backoffice modulari per congressi, fiere ed eventi.", "pagine": 15, "formato": "A4 orizzontale", "aggiornato": "2026-12"},
-    {"id": "playhive-fenora", "titolo": "PlayHive", "brand": "Fenora", "argomento": "engagement", "descrizione": "Gamification per congressi ed ECM: missioni, quiz e classifiche dallo smartphone dei partecipanti.", "pagine": 20, "formato": "A4 orizzontale", "aggiornato": "2026-12"}
+    {"id": "company-profile-crazybit", "link": "profilo-crazybit", "titolo": "Company profile", "brand": "CrazyBit", "argomento": "azienda", "descrizione": "Chi è CrazyBit: servizi, tecnologie, numeri e clienti.", "pagine": 20, "formato": "A4 orizzontale", "aggiornato": "2026-12"},
+    {"id": "company-profile-fenora", "link": "profilo-fenora", "titolo": "Company profile", "brand": "Fenora", "argomento": "azienda", "descrizione": "Chi è Fenora: studio, servizi, produzione, progetti e clienti.", "pagine": 26, "formato": "A4 orizzontale", "aggiornato": "2026-12"},
+    {"id": "scheda-anagrafica-crazybit", "link": "anagrafica", "titolo": "Scheda anagrafica", "brand": "CrazyBit", "argomento": "azienda", "descrizione": "Dati societari e fiscali di CrazyBit per l'anagrafica fornitore.", "pagine": 1, "formato": "A4 verticale", "aggiornato": "2026-12"},
+    {"id": "brochure-hi-led-crazybit", "link": "hi-led", "titolo": "Hi-LED", "brand": "CrazyBit", "argomento": "led", "descrizione": "Pareti video Hi-LED: gamma, caratteristiche tecniche e servizi CrazyBit.", "pagine": 20, "formato": "A4 verticale", "aggiornato": "2026-12"},
+    {"id": "immersive-by-crazybit", "link": "immersive", "titolo": "Immersive by CrazyBit", "brand": "CrazyBit", "argomento": "immersive", "descrizione": "Esperienze immersive e interattive per eventi, fiere e congressi.", "pagine": 24, "formato": "A4 orizzontale", "aggiornato": "2026-12"},
+    {"id": "allestimenti-fenora", "link": "allestimenti", "titolo": "Allestimenti", "brand": "Fenora", "argomento": "allestimenti", "descrizione": "Stand, fiere ed eventi progettati e realizzati dalla rete Fenora.", "pagine": 16, "formato": "A4 orizzontale", "aggiornato": "2026-12"},
+    {"id": "sistema-modulare-fenora", "link": "modulare", "titolo": "Sistema modulare", "brand": "Fenora", "argomento": "allestimenti", "descrizione": "Stand modulari e video wall Hi-LED con il sistema Aluvision, dal progetto al montaggio.", "pagine": 16, "formato": "A4 orizzontale", "aggiornato": "2026-12"},
+    {"id": "segreterie-fenora", "link": "segreterie", "titolo": "Segreterie", "brand": "Fenora", "argomento": "allestimenti", "descrizione": "Desk di accoglienza, registrazione e backoffice modulari per congressi, fiere ed eventi.", "pagine": 15, "formato": "A4 orizzontale", "aggiornato": "2026-12"},
+    {"id": "playhive-fenora", "link": "playhive", "titolo": "PlayHive", "brand": "Fenora", "argomento": "engagement", "descrizione": "Gamification per congressi ed ECM: missioni, quiz e classifiche dallo smartphone dei partecipanti.", "pagine": 20, "formato": "A4 orizzontale", "aggiornato": "2026-12"}
+  ],
+  "kit": [
+    {"id": "loghi-crazybit", "link": "loghi-crazybit", "titolo": "Loghi e brand guideline", "brand": "CrazyBit", "descrizione": "Tutte le versioni del logo CrazyBit e la guida per usarlo bene. Per stampa, partner e fornitori.", "formato": "SVG, PNG e PDF"},
+    {"id": "loghi-fenora", "link": "loghi-fenora", "titolo": "Loghi e brand guideline", "brand": "Fenora", "descrizione": "Tutte le versioni del logo Fenora e la guida per usarlo bene. Per stampa, partner e fornitori.", "formato": "SVG, PNG e PDF"}
   ]
 }
 </script>
@@ -221,15 +229,16 @@ const IC={
  down:'<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#38F691" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>',
  share:'<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#38F691" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>'};
 function card(d){
+  const pag='c/'+d.id+'/';
   const pdf='pdf/'+d.id+'.pdf?v=2026122801';
   return `<article class="item">
-    <a class="thumb" href="${pdf}" target="_blank" rel="noopener"><img src="cover/${d.id}.jpg" alt="Copertina ${d.titolo}" loading="lazy"></a>
+    <a class="thumb" href="${pag}"><img src="cover/${d.id}.jpg" alt="Copertina ${d.titolo}" loading="lazy"></a>
     <div class="meta">
       <span class="brand ${d.brand.toLowerCase()}">${d.brand.toUpperCase()}</span>
-      <h3>${d.titolo}</h3>
+      <h3><a href="${pag}">${d.titolo}</a></h3>
       <p>${d.descrizione}</p>
       <span class="facts">${d.formato} · ${d.pagine} ${d.pagine===1?'pagina':'pagine'} · ${fmtData(d.aggiornato)}</span>
-      <div class="actions"><a href="${pdf}" target="_blank" rel="noopener">${IC.play}Sfoglia</a><a class="mid" href="${pdf}" download>${IC.down}Scarica PDF</a><button class="share" data-id="${d.id}" data-t="${d.titolo}">${IC.share}<span>Condividi</span></button></div>
+      <div class="actions"><a href="${pdf}" target="_blank" rel="noopener">${IC.play}Sfoglia</a><a class="mid" href="${pdf}" download>${IC.down}Scarica PDF</a><button class="share" data-link="${d.link}" data-b="${d.brand}" data-t="${d.titolo}">${IC.share}<span>Condividi</span></button></div>
     </div></article>`;
 }
 function render(){
@@ -255,13 +264,13 @@ function render(){
 const docs=DATA.documenti;
 {const kb=(qs.get('brand')||'').toLowerCase();const h=location.hostname;
 const kit=(h.includes('crazybit')||kb==='crazybit')?'crazybit':((h.includes('fenora')||kb==='fenora')?'fenora':null);
-if(kit==='fenora'){document.getElementById('kit-img').src='assets/pittogramma-fenora-bianco.svg';document.getElementById('kit').setAttribute('aria-label','Loghi e brand guideline Fenora');document.getElementById('kit-txt').innerHTML='Tutte le versioni del logo Fenora<br>e la guida per usarlo bene.';document.getElementById('kit-zip').href='kit/loghi-fenora.zip';}
+if(kit==='fenora'){document.getElementById('kit-img').src='assets/pittogramma-fenora-bianco.svg';document.getElementById('kit').setAttribute('aria-label','Loghi e brand guideline Fenora');document.getElementById('kit-txt').innerHTML='Tutte le versioni del logo Fenora<br>e la guida per usarlo bene.';document.getElementById('kit-zip').href='kit/loghi-fenora.zip';const ks=document.getElementById('kit-share');ks.dataset.link='loghi-fenora';ks.dataset.b='Fenora';ks.dataset.t='Loghi e brand guideline Fenora';}
 if(kit){document.querySelector('.hero-body').classList.add('con-kit');}}
 const pag=docs.reduce((t,d)=>t+d.pagine,0);
 document.getElementById('stats').innerHTML=`<div><b>${docs.length}</b><span>documenti disponibili</span></div><div><b>${DATA.argomenti.length}</b><span>argomenti</span></div><div><b>${pag}</b><span>pagine da sfogliare</span></div>`;
 render();
 document.addEventListener('click',async e=>{const b=e.target.closest('.share');if(!b)return;
- const url=location.origin+'/c/'+b.dataset.id+'/';
+ const url='https://download.'+(b.dataset.b==='Fenora'?'fenora.it':'crazybit.net')+'/'+b.dataset.link;
  if(navigator.share){try{await navigator.share({title:b.dataset.t,url});}catch(_){} }
  else{try{await navigator.clipboard.writeText(url);const t=b.querySelector('span');t.textContent='Link copiato';setTimeout(()=>t.textContent='Condividi',1800);}catch(_){prompt('Copia il link',url);}}});
 </script>

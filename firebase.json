@@ -21,6 +21,52 @@
           }
         ]
       }
+    ],
+    "rewrites": [
+      {
+        "source": "/profilo-crazybit",
+        "destination": "/c/company-profile-crazybit/index.html"
+      },
+      {
+        "source": "/profilo-fenora",
+        "destination": "/c/company-profile-fenora/index.html"
+      },
+      {
+        "source": "/anagrafica",
+        "destination": "/c/scheda-anagrafica-crazybit/index.html"
+      },
+      {
+        "source": "/hi-led",
+        "destination": "/c/brochure-hi-led-crazybit/index.html"
+      },
+      {
+        "source": "/immersive",
+        "destination": "/c/immersive-by-crazybit/index.html"
+      },
+      {
+        "source": "/allestimenti",
+        "destination": "/c/allestimenti-fenora/index.html"
+      },
+      {
+        "source": "/modulare",
+        "destination": "/c/sistema-modulare-fenora/index.html"
+      },
+      {
+        "source": "/segreterie",
+        "destination": "/c/segreterie-fenora/index.html"
+      },
+      {
+        "source": "/playhive",
+        "destination": "/c/playhive-fenora/index.html"
+      },
+      {
+        "source": "/loghi-crazybit",
+        "destination": "/c/loghi-crazybit/index.html"
+      },
+      {
+        "source": "/loghi-fenora",
+        "destination": "/c/loghi-fenora/index.html"
+      }
     ]
   }
 }

@@ -23,6 +23,13 @@ Sito con tutti i cataloghi, le brochure e i documenti commerciali conclusi di Cr
 2. Creare la copertina `cover/<id>.jpg` dalla pagina 1 (larghezza circa 900 px).
 3. Aggiungere o aggiornare la riga del documento nel blocco "catalogo" di `index.html` (titolo, brand, argomento, descrizione, pagine reali, formato, mese).
 4. Se serve un argomento nuovo, aggiungerlo all'elenco "argomenti".
-5. Pubblicare su GitHub.
+5. Dare al documento un indirizzo breve con il campo "link" (es. "segreterie" = download.fenora.it/segreterie).
+6. Eseguire `python3 tools/build.py`: crea la pagina del documento in `c/<id>/`, l'immagine di anteprima in `og/` e attiva l'indirizzo breve in `firebase.json`.
+7. Caricare su GitHub e poi pubblicare con Firebase Hosting (caricare su GitHub non basta a mettere online).
+
+## Pagine dei documenti
+* Ogni documento e ogni kit loghi ha la sua pagina, con i colori e il logo del suo brand (blocco TEMA in `tools/build.py`).
+* I vecchi link `/c/<id>/` continuano a funzionare. Un indirizzo breve già inviato ai clienti non va più cambiato.
+* I kit loghi sono nell'elenco "kit" di `index.html`, con copertina in `cover/<id>.jpg` e zip in `kit/<id>.zip`.
 
 Lo fa Claude a fine lavoro con Fenora Print Creator, quando il team risponde sì alla domanda "Lo carico nel Download Center?".

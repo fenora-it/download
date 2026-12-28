@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""Genera, dai dati in index.html: pagine di condivisione c/<id>/, immagini anteprima og/, favicon.
-Uso: python3 tools/build.py (dalla cartella del sito). Richiede Pillow e Playwright."""
-import json, re, os, html, base64, sys
+"""Genera, dai dati in index.html: pagine di condivisione c/<id>/, immagini anteprima og/, indirizzi brevi in firebase.json.
+Uso: python3 tools/build.py (dalla cartella del sito). Richiede Pillow."""
+import json, re, os, html, hashlib
 from PIL import Image, ImageFilter, ImageEnhance
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE="https://download.fenora.it"
 NIGHT=(14,0,27)
 s=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
 DATA=json.loads(re.search(r'<script id="catalogo" type="application/json">(.*?)</script>',s,re.S).group(1))
 os.makedirs(os.path.join(ROOT,'og'),exist_ok=True)
 
-def og_for_cover(cover,out):
+def og_for_cover(cover,out,notte=NIGHT):
     W,H=1200,630
     c=Image.open(cover).convert('RGB')
     bg=c.resize((W,int(W*c.height/c.width))).crop((0,0,W,H)) if c.width/c.height>W/H else c.resize((int(H*c.width/c.height)*2,H*2)).resize((W,H))
     bg=bg.filter(ImageFilter.GaussianBlur(40)); bg=ImageEnhance.Brightness(bg).enhance(0.35)
-    ov=Image.new('RGB',(W,H),NIGHT); bg=Image.blend(bg,ov,0.35)
+    ov=Image.new('RGB',(W,H),notte); bg=Image.blend(bg,ov,0.35)
     h=560; w=int(h*c.width/c.height)
     if w>1100: w=1100; h=int(w*c.height/c.width)
     if w>H and c.width>c.height:  # landscape: keep centred square visible
@@ -28,34 +27,63 @@ def og_for_cover(cover,out):
     bg.paste(sh,(x-40,y-40),sh); bg.paste(fg,(x,y))
     bg.save(out,quality=82,optimize=True)
 
-def page(d):
-    t=f"{d['titolo']} · {d['brand']}"; desc=d['descrizione']; img=f"{BASE}/og/{d['id']}.jpg"
-    e=html.escape
+TEMA={
+ 'CrazyBit':dict(host='download.crazybit.net',sito='https://crazybit.net',nome='crazybit.net',logo='logo-crazybit.svg',ico='crazybit',notte='#0E001B',alone='rgba(138,1,244,.35)',eti='#38F691',btn='#38F691',btnt='#0E001B',txt='#B9AFC9',h=30),
+ 'Fenora':dict(host='download.fenora.it',sito='https://fenora.it',nome='fenora.it',logo='logo-fenora.svg',ico='fenora',notte='#170E2B',alone='rgba(126,100,255,.32)',eti='#A796FF',btn='#6B45E8',btnt='#FFFFFF',txt='#CFC8E2',h=46),
+}
+def impronta(f):
+    return hashlib.md5(open(os.path.join(ROOT,f),'rb').read()).hexdigest()[:8]
+
+def page(d,kit=False):
+    e=html.escape; T=TEMA[d['brand']]; H='https://'+T['host']
+    t=f"{d['titolo']} · {d['brand']}"; desc=d['descrizione']; url=f"{H}/{d['link']}"
+    img=f"{H}/og/{d['id']}.jpg?v={impronta('og/'+d['id']+'.jpg')}"
+    f=f"kit/{d['id']}.zip" if kit else f"pdf/{d['id']}.pdf"
+    href=f"/{f}?v={impronta(f)}"
+    if kit:
+        mb=os.path.getsize(os.path.join(ROOT,f))/1e6
+        fatti=f"{d['formato']} · zip da {mb:.0f} MB"
+        az=f'<a class="p" href="{href}" download>Scarica lo zip</a>'
+    else:
+        fatti=f"{d['formato']} · {d['pagine']} {'pagina' if d['pagine']==1 else 'pagine'}"
+        az=f'<a class="p" href="{href}" target="_blank" rel="noopener">Sfoglia il PDF</a><a class="s" href="{href}" download>Scarica</a>'
     return f'''<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(t)}</title><meta name="description" content="{e(desc)}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Download Center CrazyBit e Fenora">
+<title>{e(t)}</title><meta name="description" content="{e(desc)}"><meta name="theme-color" content="{T['notte']}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="{e(d['brand'])}"><meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{img}">
-<link rel="icon" href="/favicon-crazybit.png" id="fav"><link rel="apple-touch-icon" href="/apple-touch-icon-crazybit.png" id="fav2">
-<script>if(location.hostname.includes('fenora')){{document.getElementById('fav').href='/favicon-fenora.png';document.getElementById('fav2').href='/apple-touch-icon-fenora.png'}}</script>
+<link rel="icon" href="/favicon-{T['ico']}.png"><link rel="apple-touch-icon" href="/apple-touch-icon-{T['ico']}.png">
 <style>@font-face{{font-family:"Neue Machina";src:url(/assets/NeueMachina-Ultrabold.woff2) format("woff2");font-weight:800}}@font-face{{font-family:Urbanist;src:url(/assets/Urbanist-Regular.ttf);font-weight:400}}@font-face{{font-family:Urbanist;src:url(/assets/Urbanist-Bold.ttf);font-weight:700}}
-*{{box-sizing:border-box;margin:0}}body{{min-height:100vh;background:radial-gradient(900px 500px at 80% -10%,rgba(138,1,244,.35),transparent 60%),#0E001B;color:#fff;font-family:Urbanist,sans-serif;display:flex;align-items:center;justify-content:center;padding:32px 22px}}
-.w{{max-width:980px;width:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}}img.c{{width:100%;border-radius:8px;box-shadow:0 30px 60px rgba(0,0,0,.6)}}
-.b{{font-size:13px;letter-spacing:.16em;font-weight:700;color:#38F691}}h1{{font-family:"Neue Machina",Urbanist,sans-serif;font-size:clamp(34px,5vw,56px);line-height:1;margin:12px 0 18px}}p{{color:#B9AFC9;font-size:18px;line-height:1.5}}
-.f{{color:#B9AFC9;font-size:14px;margin-top:14px}}.a{{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}}.a a{{font-weight:700;padding:15px 24px;border-radius:10px;text-decoration:none}}
-.p{{background:#38F691;color:#0E001B}}.s{{border:1px solid rgba(255,255,255,.25);color:#fff}}.back{{display:inline-block;margin-top:26px;color:#B9AFC9;font-size:15px}}
-@media(max-width:760px){{.w{{grid-template-columns:1fr;gap:28px}}}}</style></head>
-<body><div class="w"><img class="c" src="/cover/{d['id']}.jpg" alt="{e(d['titolo'])}"><div>
+*{{box-sizing:border-box;margin:0}}body{{min-height:100vh;background:radial-gradient(900px 500px at 80% -10%,{T['alone']},transparent 60%),{T['notte']};color:#fff;font-family:Urbanist,sans-serif;display:flex;flex-direction:column;align-items:center;padding:0 22px}}
+header,main,footer{{max-width:1080px;width:100%}}header{{padding:34px 0}}header img{{height:{T['h']}px;display:block}}header a{{display:inline-block}}
+main{{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-content:center;align-items:center;padding:16px 0 40px}}img.c{{display:block;max-width:100%;max-height:68vh;margin:0 auto;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 60px rgba(0,0,0,.6)}}
+.b{{font-size:13px;letter-spacing:.16em;font-weight:700;color:{T['eti']}}}h1{{font-family:"Neue Machina",Urbanist,sans-serif;font-weight:800;font-size:clamp(34px,5vw,56px);line-height:1;margin:12px 0 18px}}p{{color:{T['txt']};font-size:18px;line-height:1.5}}
+.f{{color:{T['txt']};font-size:14px;margin-top:14px}}.a{{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}}.a a{{font-weight:700;font-size:17px;padding:15px 24px;border-radius:10px;text-decoration:none}}
+.p{{background:{T['btn']};color:{T['btnt']}}}.s{{border:1px solid rgba(255,255,255,.3);color:#fff}}a:focus-visible{{outline:2px solid #fff;outline-offset:3px}}
+footer{{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;border-top:1px solid rgba(255,255,255,.14);padding:22px 0 30px;font-size:15px}}footer a{{color:{T['txt']};text-decoration:none}}footer a:hover{{color:#fff}}
+@media(max-width:760px){{header{{padding:24px 0}}main{{grid-template-columns:1fr;gap:28px;align-content:start}}img.c{{max-height:52vh}}}}</style></head>
+<body><header><a href="{T['sito']}"><img src="/assets/{T['logo']}" alt="{e(d['brand'])}"></a></header>
+<main><img class="c" src="/cover/{d['id']}.jpg" alt="Copertina: {e(t)}"><div>
 <div class="b">{e(d['brand'].upper())}</div><h1>{e(d['titolo'])}</h1><p>{e(desc)}</p>
-<div class="f">{e(d['formato'])} · {d['pagine']} {'pagina' if d['pagine']==1 else 'pagine'}</div>
-<div class="a"><a class="p" href="/pdf/{d['id']}.pdf" target="_blank" rel="noopener">Sfoglia il PDF</a><a class="s" href="/pdf/{d['id']}.pdf" download>Scarica</a></div>
-<a class="back" href="/">Tutti i documenti del Download Center</a></div></div></body></html>
+<div class="f">{e(fatti)}</div>
+<div class="a">{az}</div></div></main>
+<footer><a href="/">Tutti i documenti del Download Center</a><a href="{T['sito']}">{T['nome']}</a></footer></body></html>
 '''
 
-for d in DATA['documenti']:
-    og_for_cover(os.path.join(ROOT,'cover',d['id']+'.jpg'),os.path.join(ROOT,'og',d['id']+'.jpg'))
+VOCI=[(d,False) for d in DATA['documenti']]+[(k,True) for k in DATA.get('kit',[])]
+# indirizzi brevi: devono essere unici e non coincidere con cartelle del sito
+link=[d['link'] for d,_ in VOCI]
+assert len(set(link))==len(link),'indirizzo breve ripetuto'
+for l in link:
+    assert re.fullmatch(r'[a-z0-9-]+',l) and not os.path.exists(os.path.join(ROOT,l)),'indirizzo breve non valido: '+l
+for d,kit in VOCI:
+    og_for_cover(os.path.join(ROOT,'cover',d['id']+'.jpg'),os.path.join(ROOT,'og',d['id']+'.jpg'),NIGHT if d['brand']=='CrazyBit' else (23,14,43))
     os.makedirs(os.path.join(ROOT,'c',d['id']),exist_ok=True)
-    open(os.path.join(ROOT,'c',d['id'],'index.html'),'w',encoding='utf-8').write(page(d))
-print('ok',len(DATA['documenti']))
+    open(os.path.join(ROOT,'c',d['id'],'index.html'),'w',encoding='utf-8').write(page(d,kit))
+fb=os.path.join(ROOT,'firebase.json'); conf=json.load(open(fb,encoding='utf-8'))
+conf['hosting']['rewrites']=[{'source':'/'+d['link'],'destination':f"/c/{d['id']}/index.html"} for d,_ in VOCI]
+open(fb,'w',encoding='utf-8').write(json.dumps(conf,indent=2,ensure_ascii=False)+'\n')
+print('ok',len(VOCI))
