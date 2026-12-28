@@ -9,16 +9,22 @@
 <link rel="icon" href="/favicon-crazybit.png"><link rel="apple-touch-icon" href="/apple-touch-icon-crazybit.png">
 <style>@font-face{font-family:"Neue Machina";src:url(/assets/NeueMachina-Ultrabold.woff2) format("woff2");font-weight:800}@font-face{font-family:Urbanist;src:url(/assets/Urbanist-Regular.ttf);font-weight:400}@font-face{font-family:Urbanist;src:url(/assets/Urbanist-Bold.ttf);font-weight:700}
 *{box-sizing:border-box;margin:0}body{min-height:100vh;background:radial-gradient(900px 500px at 80% -10%,rgba(138,1,244,.35),transparent 60%),#0E001B;color:#fff;font-family:Urbanist,sans-serif;display:flex;flex-direction:column;align-items:center;padding:0 22px}
-header,main,footer{max-width:1080px;width:100%}header{padding:34px 0}header img{height:30px;display:block}header a{display:inline-block}
-main{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-content:center;align-items:center;padding:16px 0 40px}img.c{display:block;max-width:100%;max-height:68vh;margin:0 auto;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 60px rgba(0,0,0,.6)}
+header,main,footer{max-width:1080px;width:100%}header{padding:30px 0;display:flex;align-items:center;gap:22px}.i{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:flex!important;align-items:center;justify-content:center;transition:background .2s}.i:hover{background:rgba(255,255,255,.12)}header img{height:30px;display:block}header a{display:inline-block}
+main{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-content:center;align-items:center;padding:16px 0 40px}img.c{display:block;max-width:100%;max-height:max(300px,calc(100vh - 250px));margin:0 auto;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 60px rgba(0,0,0,.6)}
 .b{font-size:13px;letter-spacing:.16em;font-weight:700;color:#38F691}h1{font-family:"Neue Machina",Urbanist,sans-serif;font-weight:800;font-size:clamp(34px,5vw,56px);line-height:1;margin:12px 0 18px}p{color:#B9AFC9;font-size:18px;line-height:1.5}
-.f{color:#B9AFC9;font-size:14px;margin-top:14px}.a{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}.a a{font-weight:700;font-size:17px;padding:15px 24px;border-radius:10px;text-decoration:none}
-.p{background:#38F691;color:#0E001B}.s{border:1px solid rgba(255,255,255,.3);color:#fff}a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.f{color:#B9AFC9;font-size:14px;margin-top:14px}.a{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}.a a,.a button{font:700 17px Urbanist,sans-serif;padding:15px 24px;border-radius:10px;text-decoration:none;cursor:pointer}.a button{display:flex;align-items:center;gap:10px;background:none}
+.p{background:#38F691;color:#0E001B}.s{border:1px solid rgba(255,255,255,.3);color:#fff}a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;border-top:1px solid rgba(255,255,255,.14);padding:22px 0 30px;font-size:15px}footer a{color:#B9AFC9;text-decoration:none}footer a:hover{color:#fff}
 @media(max-width:760px){header{padding:24px 0}main{grid-template-columns:1fr;gap:28px;align-content:start}img.c{max-height:52vh}}</style></head>
-<body><header><a href="https://crazybit.net"><img src="/assets/logo-crazybit.svg" alt="CrazyBit"></a></header>
+<body><header><a class="i" id="indietro" href="/" aria-label="Torna indietro" title="Torna indietro"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M11 5l-7 7 7 7"/></svg></a><a href="https://crazybit.net"><img src="/assets/logo-crazybit.svg" alt="CrazyBit"></a></header>
 <main><img class="c" src="/cover/company-profile-crazybit.jpg" alt="Copertina: Company profile · CrazyBit"><div>
 <div class="b">CRAZYBIT</div><h1>Company profile</h1><p>Chi è CrazyBit: servizi, tecnologie, numeri e clienti.</p>
 <div class="f">A4 orizzontale · 20 pagine</div>
-<div class="a"><a class="p" href="/pdf/company-profile-crazybit.pdf?v=bf2f86fd" target="_blank" rel="noopener">Sfoglia il PDF</a><a class="s" href="/pdf/company-profile-crazybit.pdf?v=bf2f86fd" download>Scarica</a></div></div></main>
-<footer><a href="/">Tutti i documenti del Download Center</a><a href="https://crazybit.net">crazybit.net</a></footer></body></html>
+<div class="a"><a class="p" href="/pdf/company-profile-crazybit.pdf?v=bf2f86fd" target="_blank" rel="noopener">Sfoglia il PDF</a><a class="s" href="/pdf/company-profile-crazybit.pdf?v=bf2f86fd" download>Scarica</a><button class="s" id="condividi" data-url="https://download.crazybit.net/profilo-crazybit" data-t="Company profile · CrazyBit"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#38F691" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span aria-live="polite">Condividi</span></button></div></div></main>
+<footer><a href="/">Tutti i documenti del Download Center</a><a href="https://crazybit.net">crazybit.net</a></footer>
+<script>
+document.getElementById('indietro').addEventListener('click',e=>{let da='';try{da=new URL(document.referrer).origin}catch(_){}if(da===location.origin&&history.length>1){e.preventDefault();history.back()}});
+document.getElementById('condividi').addEventListener('click',async e=>{const b=e.currentTarget,u=b.dataset.url;
+ if(navigator.share){try{await navigator.share({title:b.dataset.t,url:u})}catch(_){}return}
+ try{await navigator.clipboard.writeText(u);const t=b.querySelector('span');t.textContent='Link copiato';setTimeout(()=>t.textContent='Condividi',1800)}catch(_){prompt('Copia il link',u)}});
+</script></body></html>
