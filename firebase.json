@@ -8,6 +8,8 @@
       "LEGGIMI.md",
       "README.md",
       "**/.*",
+      "**/.*/**",
+      ".git/**",
       "**/node_modules/**",
       "tools/**"
     ],
