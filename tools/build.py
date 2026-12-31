@@ -66,7 +66,7 @@ main{{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-content
 footer{{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;border-top:1px solid rgba(255,255,255,.14);padding:22px 0 30px;font-size:15px}}footer a{{color:{T['txt']};text-decoration:none}}footer a:hover{{color:#fff}}
 @media(max-width:760px){{header{{padding:24px 0}}main{{grid-template-columns:1fr;gap:28px;align-content:start}}img.c{{max-height:52vh}}}}</style></head>
 <body><header><a class="i" id="indietro" href="/" aria-label="Torna indietro" title="Torna indietro"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M11 5l-7 7 7 7"/></svg></a><a href="{T['sito']}"><img src="/assets/{T['logo']}" alt="{e(d['brand'])}"></a></header>
-<main><img class="c" src="/cover/{d['id']}.jpg" alt="Copertina: {e(t)}"><div>
+<main><img class="c" src="/cover/{d['id']}.jpg?v={impronta('cover/'+d['id']+'.jpg')}" alt="Copertina: {e(t)}"><div>
 <div class="b">{e(d['brand'].upper())}</div><h1>{e(d['titolo'])}</h1><p>{e(desc)}</p>
 <div class="f">{e(fatti)}</div>
 <div class="a">{az}<button class="s" id="condividi" data-url="{url}" data-t="{e(t)}"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="{T['eti']}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span aria-live="polite">Condividi</span></button></div></div></main>
@@ -93,3 +93,10 @@ fb=os.path.join(ROOT,'firebase.json'); conf=json.load(open(fb,encoding='utf-8'))
 conf['hosting']['rewrites']=[{'source':'/'+d['link'],'destination':f"/c/{d['id']}/index.html"} for d,_ in VOCI]
 open(fb,'w',encoding='utf-8').write(json.dumps(conf,indent=2,ensure_ascii=False)+'\n')
 print('ok',len(VOCI))
+
+# versioni di copertine e PDF nella pagina principale: chi ha gia' visitato il sito vede subito i file nuovi
+VERS={d['id']:{'c':impronta('cover/'+d['id']+'.jpg'),'p':impronta('pdf/'+d['id']+'.pdf')} for d in DATA['documenti']}
+idx=os.path.join(ROOT,'index.html'); t=open(idx,encoding='utf-8').read()
+t,n=re.subn(r'const VERS = \{.*?\};',lambda m:'const VERS = '+json.dumps(VERS)+';',t,count=1)
+assert n==1,'manca VERS in index.html'
+open(idx,'w',encoding='utf-8',newline='').write(t)

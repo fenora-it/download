@@ -203,6 +203,8 @@ footer.wrap{width:calc(100% - 80px);max-width:1200px;padding-left:0;padding-righ
 </script>
 <script>
 const DATA = JSON.parse(document.getElementById('catalogo').textContent);
+/* versioni dei file: le scrive tools/build.py, non modificare a mano */
+const VERS = {"company-profile-crazybit": {"c": "a127d812", "p": "bf2f86fd"}, "company-profile-fenora": {"c": "8f35e789", "p": "ba7019a7"}, "scheda-anagrafica-crazybit": {"c": "8981d41e", "p": "41cec2e6"}, "brochure-hi-led-crazybit": {"c": "e751cab5", "p": "f2f13399"}, "immersive-by-crazybit": {"c": "220b9840", "p": "789cd1e1"}, "allestimenti-fenora": {"c": "ba877b8b", "p": "6fabdecf"}, "sistema-modulare-fenora": {"c": "f2829a56", "p": "c23b0be8"}, "segreterie-fenora": {"c": "6c1612f0", "p": "4dda7c19"}, "playhive-fenora": {"c": "ae62ff98", "p": "68e26634"}};
 const qs = new URLSearchParams(location.search);
 let brand = (qs.get('brand') || 'tutti').toLowerCase();
 let cat = (qs.get('argomento') || 'tutti').toLowerCase();
@@ -228,9 +230,9 @@ const IC={
  share:'<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#38F691" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>'};
 function card(d){
   const pag='c/'+d.id+'/';
-  const pdf='pdf/'+d.id+'.pdf?v=a1';
+  const pdf='pdf/'+d.id+'.pdf?v='+VERS[d.id].p;
   return `<article class="item">
-    <a class="thumb" href="${pag}"><img src="cover/${d.id}.jpg" alt="Copertina ${d.titolo}" loading="lazy"></a>
+    <a class="thumb" href="${pag}"><img src="cover/${d.id}.jpg?v=${VERS[d.id].c}" alt="Copertina ${d.titolo}" loading="lazy"></a>
     <div class="meta">
       <span class="brand ${d.brand.toLowerCase()}">${d.brand.toUpperCase()}</span>
       <h3><a href="${pag}">${d.titolo}</a></h3>
